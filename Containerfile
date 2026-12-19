@@ -149,9 +149,9 @@ RUN mv /usr/bin/uname{.orig,} && rm -r * && dconf update
 ### nvidia ###
 FROM common AS nvidia
 
-RUN --mount=type=cache,dst=/var/cache/libdnf5 --mount=type=bind,src=build-env/dnf.conf,dst=/etc/dnf/dnf.conf,z                            \
-    curl -sLO --output-dir /etc/yum.repos.d https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo      && \
-    dnf install -y nvidia-driver{,-libs.i686,-cuda-libs} dkms-nvidia cuda{,-cudnn,-cupti} libcusparselt nvidia-container-toolkit nvtop && \
+RUN --mount=type=cache,dst=/var/cache/libdnf5 --mount=type=bind,src=build-env/dnf.conf,dst=/etc/dnf/dnf.conf,z                                  \
+    curl -sLO --output-dir /etc/yum.repos.d https://nvidia.github.io/libnvidia-container/stable/rpm/nvidia-container-toolkit.repo            && \
+    dnf install -y nvidia-driver{,-libs.i686,-cuda-libs,-cuda} dkms-nvidia cuda{,-cudnn,-cupti} libcusparselt nvidia-container-toolkit nvtop && \
     echo NoDisplay=true >>/usr/share/applications/nvtop.desktop
 
 RUN --mount=type=cache,dst=/.cache/pip                                                    \
