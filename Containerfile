@@ -174,13 +174,6 @@ RUN --mount=type=cache,dst=/.cache/uv                                           
     PIPX_GLOBAL_HOME=/usr/lib/pipx PIPX_GLOBAL_BIN_DIR=/usr/bin PIPX_MAN_DIR=/usr/share/man \
     pipx install --global --python=python3.10 whisper-ctranslate2
 
-RUN --mount=type=cache,dst=.                                                                              \
-    if ! [ -f ollama-linux-amd64.tar.zst ]                                                              ; \
-    then                                                                                                  \
-        curl -sLO https://github.com/ollama/ollama/releases/latest/download/ollama-linux-amd64.tar.zst  ; \
-    fi                                                                                                 && \
-    tar xf ollama-linux-amd64.tar.zst -C /usr --exclude=libcu*.so* --exclude=cuda_v12
-
 RUN curl -sLo /usr/bin/orochi https://github.com/1picassoai/orochi/releases/latest/download/orochi-v0.3.6-linux-x86_64 && \
     chmod +x  /usr/bin/orochi
 
