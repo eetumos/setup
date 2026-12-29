@@ -184,5 +184,11 @@ RUN --mount=type=cache,dst=.                                                    
 RUN curl -sLo /usr/bin/orochi https://github.com/1picassoai/orochi/releases/latest/download/orochi-v0.3.6-linux-x86_64 && \
     chmod +x  /usr/bin/orochi
 
+RUN mkdir -p /usr/lib64/llama                                                                                     && \
+    tag=$(curl -sL https://github.com/ggml-org/llama.cpp/releases/latest/download/nightly-tag.txt)                && \
+    curl -sL https://github.com/ggml-org/llama.cpp/releases/download/$tag/llama-$tag-bin-ubuntu-cuda-13.5-x64.tar.gz \
+        | bsdtar xC /usr/lib64/llama --strip-components=1 --exclude=LICENSE                                       && \
+    GLOBIGNORE="*.so*"; ln -sr /usr/lib64/llama/* /usr/bin/
+
 COPY files/ files-nvidia/ /
 RUN mv /usr/bin/uname{.orig,} && rm -r * && dconf update
