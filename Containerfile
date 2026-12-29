@@ -181,5 +181,8 @@ RUN --mount=type=cache,dst=.                                                    
     fi                                                                                                 && \
     tar xf ollama-linux-amd64.tar.zst -C /usr --exclude=libcu*.so* --exclude=cuda_v12
 
+RUN curl -sLo /usr/bin/orochi https://github.com/1picassoai/orochi/releases/latest/download/orochi-v0.3.6-linux-x86_64 && \
+    chmod +x  /usr/bin/orochi
+
 COPY files/ files-nvidia/ /
 RUN mv /usr/bin/uname{.orig,} && rm -r * && dconf update
